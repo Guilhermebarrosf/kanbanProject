@@ -1,0 +1,10 @@
+<!-- src/app/components/task-card/task-card.component.html -->
+<div class="card" (click)="open.emit()">
+  <div class="title">{{ task.title }}</div>
+  <div class="meta">
+    <span class="badge" [class.low]="task.priority==='LOW'" [class.med]="task.priority==='MEDIUM'" [class.high]="task.priority==='HIGH'">
+      {{ task.priority }}
+    </span>
+    <span class="due">Até: {{ task.dueDate | date:'dd/MM/yyyy' }}</span>
+  </div>
+</div>

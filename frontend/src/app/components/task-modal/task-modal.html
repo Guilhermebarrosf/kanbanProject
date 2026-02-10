@@ -1,0 +1,50 @@
+<!-- src/app/components/task-modal/task-modal.component.html -->
+<div class="overlay" *ngIf="show">
+  <div class="modal">
+    <div class="top">
+      <h3>{{ task ? 'Editar Tarefa' : 'Nova Tarefa' }}</h3>
+      <button type="button" class="x" (click)="close.emit()">×</button>
+    </div>
+
+    <form (ngSubmit)="submit()">
+      <label>
+        Título *
+        <input type="text" [class.invalid]="form.controls.title.touched && form.controls.title.invalid" formControlName="title" />
+      </label>
+
+      <label>
+        Descrição
+        <textarea rows="3" formControlName="description"></textarea>
+      </label>
+
+      <div class="row">
+        <label>
+          Data limite *
+          <input type="date" [class.invalid]="form.controls.dueDate.touched && form.controls.dueDate.invalid" formControlName="dueDate" />
+        </label>
+
+        <label>
+          Prioridade
+          <select formControlName="priority">
+            <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+          </select>
+        </label>
+      </div>
+
+      <label *ngIf="task">
+        Status
+        <select formControlName="status">
+          <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button class="btn" type="submit">{{ task ? 'Salvar' : 'Criar' }}</button>
+        <button class="btn secondary" type="button" (click)="close.emit()">Cancelar</button>
+        <button *ngIf="task" class="btn danger" type="button" (click)="onDelete()">Excluir</button>
+      </div>
+
+      <small class="hint">* Obrigatório: título e data limite</small>
+    </form>
+  </div>
+</div>

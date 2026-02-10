@@ -1,0 +1,23 @@
+<!-- src/app/pages/login/login.component.html -->
+<app-spinner [show]="loading"></app-spinner>
+<app-toast [message]="toastMsg" type="error"></app-toast>
+
+<div class="container">
+  <div class="card">
+    <h2>Login</h2>
+
+    <form (ngSubmit)="submit()">
+      <label>
+        Usuário *
+        <input type="text" formControlName="username" [class.invalid]="form.controls.username.touched && form.controls.username.invalid">
+      </label>
+
+      <label>
+        Senha *
+        <input type="password" formControlName="password" [class.invalid]="form.controls.password.touched && form.controls.password.invalid">
+      </label>
+
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </div>
+</div>

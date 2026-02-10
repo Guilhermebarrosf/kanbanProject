@@ -1,0 +1,21 @@
+/* src/app/shared/toast/toast.component.css */
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: #222;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 1000;
+}
+.toast.error { background: #8b1e1e; }
+.toast button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}

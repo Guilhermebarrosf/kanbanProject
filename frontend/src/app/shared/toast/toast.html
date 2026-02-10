@@ -1,0 +1,5 @@
+<!-- src/app/shared/toast/toast.component.html -->
+<div class="toast" *ngIf="message" [class.error]="type==='error'">
+  <span>{{ message }}</span>
+  <button type="button" (click)="clear()">x</button>
+</div>
